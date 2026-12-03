@@ -549,48 +549,51 @@
             </div>
 
             <div class="space-y-6">
-                <!-- Day 1 -->
+                <!-- ======================= Day 1 ======================= -->
                 <details class="ins-card group day-container" data-start-time="23:40" open>
                     <summary class="p-6 font-bold text-coffee cursor-pointer flex justify-between items-center list-none text-xl sm:text-2xl">
-                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base">Day 1</span> 12/19(六) 曼谷抵達</span>
-                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte"></i>
+                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base shrink-0 whitespace-nowrap">Day 1</span> 12/19(六) 曼谷抵達</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte shrink-0"></i>
                     </summary>
-                    <div class="p-6 pt-0 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d1-1" data-type="travel" data-duration="60" data-travel="30">
+                    <div class="p-6 pt-4 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d1-1" data-type="travel" data-duration="90" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug">機場通關 ➔ 搭車赴飯店</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-taxi"></i> 1樓 Gate 4 叫 Grab (車程約30分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-taxi"></i> 1樓 Gate 4 叫 Grab (車程約25-30分)</span>
                                 <a href="https://maps.google.com/?q=Suvarnabhumi+Airport" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">💡 【導遊提醒】入境通常要排隊 30-45 分鐘。拿完行李直奔 1 樓找 Gate 4，叫 Grab 時定位選這裡最準，並把柱子號碼拍照傳給司機，才不會找不到車！</p>
+                                <p class="text-base text-coffee leading-relaxed">🛂 【通關與叫車攻略】入境通常需排隊 30～45 分鐘。領完行李直奔 <b>1 樓找 Gate 4</b>，Grab 定位選這裡最準，記得<b>拍下身邊的柱子號碼傳給司機</b>，才不會找車找半天！</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d1-2" data-type="checkin" data-fixed-time="01:10" data-duration="20" data-travel="10">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d1-2" data-type="checkin" data-fixed-time="01:10" data-duration="30" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">入住 GO Hotel 休息</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">入住 GO Hotel 休息＆7-11 宵夜指南</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <a href="https://maps.google.com/?q=GO+Hotel+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 飯店導航</a>
+                                <a href="https://maps.google.com/?q=GO+Hotel+Bangkok+Suvarnabhumi+Airport" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 飯店導航</a>
                             </div>
                             <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">💡 【宵夜指南】已經幫你們備註 Late Check-in。如果肚子餓，飯店旁邊就有 7-11，必買「打拋豬微波盒飯」跟「熱壓吐司（結帳時店員會幫忙加熱壓烤）」，隨便買都無雷好吃！</p>
+                                <p class="text-base text-coffee leading-relaxed">🏪 【宵夜首選】已備註 Late Check-in。飯店隔壁就有 <b>7-11 旗艦店</b>，必買「<b>現烤熱壓吐司</b>（結帳交給店員壓烤，推火腿起司、打拋豬）」、「<b>打拋豬微波盒飯</b>」、「<b>明治調味乳</b>（香蕉／草莓／咖啡）」，隨便買都無雷！</p>
                             </div>
                         </div>
+
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d1-2-1" data-type="stay" data-duration="45" data-travel="10">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> 飯店周邊 24H 腳底按摩</div>
+                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> 飯店周邊 24H 腳底按摩 (自由參加)</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行即可</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行約 3-5 分</span>
                                 <span class="bg-white border border-borderCream px-2 py-1 rounded-md text-sm font-bold text-coffee shadow-sm">約 300 THB</span>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-peach/30">
-                                <p class="text-base text-coffee leading-relaxed">💆 第一天搭飛機比較累，如果精神還不錯，飯店周邊有營業到很晚或 24H 的腳底按摩小店，按個 45 分鐘消除疲勞剛剛好。</p>
+                                <p class="text-base text-coffee leading-relaxed">💆 第一天搭機比較累，若精神還不錯，飯店周邊有營業到很晚或 24H 的腳底按摩小店，按個 45 分鐘消除搭機水腫與疲勞剛剛好。</p>
                             </div>
                         </div>
+
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d1-3" data-type="stay" data-duration="45" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
@@ -600,72 +603,95 @@
                                 <a href="https://maps.google.com/?q=Siam+Green+Cannabis" target="_blank" class="bg-white border border-matcha px-3 py-1.5 rounded-md text-sm font-bold text-matcha shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-matcha/30">
-                                <p class="text-base text-coffee leading-relaxed">🌿 曼谷高質感合法連鎖店！如果飛機沒有 delay，按完摩可以去買個 Joint 體驗一下，為這趟旅程揭開完美的鬆弛序幕，抽完回房直接秒睡！</p>
+                                <p class="text-base text-coffee leading-relaxed">🌿 曼谷高質感合法連鎖店！如果飛機沒有 delay，按完摩可去體驗一下，為這趟旅程揭開完美的鬆弛序幕，結束回房直接秒睡！</p>
                             </div>
                         </div>
                     </div>
                 </details>
 
-                <!-- Day 2 -->
-                <details class="ins-card group day-container" data-start-time="09:45">
+                <!-- ======================= Day 2 ======================= -->
+                <details class="ins-card group day-container" data-start-time="09:30">
                     <summary class="p-6 font-bold text-coffee cursor-pointer flex justify-between items-center list-none text-xl sm:text-2xl">
-                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base">Day 2</span> 12/20(日) 滿血進攻芭達雅</span>
-                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte"></i>
+                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base shrink-0 whitespace-nowrap">Day 2</span> 12/20(日) 滿血進攻芭達雅</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte shrink-0"></i>
                     </summary>
-                    <div class="p-6 pt-0 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-0" data-type="meetup" data-duration="0" data-travel="15">
+                    <div class="p-6 pt-4 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-0" data-type="meetup" data-duration="0" data-travel="0">
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">飯店大廳集合 ➔ 準備出發換匯</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">GO Hotel 退房寄放行李 ➔ 準備吃早餐</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
                                 <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行集合</span>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-1" data-type="stay" data-duration="45" data-travel="0">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-1" data-type="stay" data-duration="75" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-money-bill-transfer text-latte"></i> 飯店旁商場換匯</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-mug-saucer text-peach"></i> 飯店周邊＆商場早餐巡禮</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行約 5 分鐘</span>
-                                <a href="https://maps.google.com/?q=Superrich+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 找換匯所</a>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行約 5-10 分</span>
+                                <a href="https://maps.google.com/?q=Robinson+Lifestyle+Lat+Krabang" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 商場導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2.5 text-base text-coffee leading-relaxed">
+                                <p><b>🥐 09:30-10:00（商場開門前｜先墊胃首選）</b><br>
+                                • <b>隔壁 7-11 旗艦店</b>：熱壓吐司、明治調味乳、All Café 冰美式/泰奶。<br>
+                                • <b>Lat Krabang Rd 在地早點攤</b>：現烤泰式豬肉串（Moo Ping）配糯米飯，或熱騰騰泰式稀飯（Jok）。</p>
+                                <p><b>🍽️ 10:00 開門後（Robinson Lifestyle 商場內｜吹冷氣吃）</b><br>
+                                • <b>1F｜S&P Restaurant</b>：全天候正餐（蟹肉炒飯、打拋豬飯、牛角可頌/斑蘭葉蛋糕配泰奶）。<br>
+                                • <b>1F｜Cafe Amazon</b>：國民咖啡廳（冰拿鐵/泰奶配鹹派可頌），留肚子給下午免費下午茶！<br>
+                                • <b>2F｜美食街 Food Court</b>：先買儲值卡，海南雞飯、豬腳飯、冬蔭功湯麵、芒果糯米飯（約 50～70 THB）4 人分食超讚。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-2" data-type="stay" data-duration="45" data-travel="0">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-money-bill-transfer text-latte"></i> Robinson Lifestyle 1F 換匯</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 商場 1 樓同棟移動</span>
+                                <a href="https://maps.google.com/?q=Superrich+Robinson+Lifestyle+Lat+Krabang" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 找換匯所</a>
                             </div>
                             <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">💡 【導遊提醒】請找橘色招牌 Superrich (通常在百貨 B1 或 G 樓)。**請嚴格檢查四個人都有帶實體護照**才能換！建議每人先換 5000-8000 泰銖現金即可，泰國百貨刷卡很方便。</p>
+                                <p class="text-base text-coffee leading-relaxed">💱 【換匯攻略】認明橘色招牌 <b>Superrich</b>！<b>請嚴格檢查四個人都有帶實體護照</b>才能換！建議每人先換 5,000～8,000 THB 現金即可，泰國百貨餐廳刷卡很方便。</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-2" data-type="travel" data-duration="135" data-travel="0">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-3" data-type="travel" data-duration="150" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-van-shuttle text-latte"></i> 預約包車直奔芭達雅</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-van-shuttle text-latte"></i> 預約包車直奔芭達雅 Ana Anan</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-van-shuttle"></i> 專屬包車 (車程約 2.5 小時)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-van-shuttle"></i> 專屬包車 (車程約 2～2.5 小時)</span>
                             </div>
-                            <p class="text-base text-latte leading-relaxed mt-2">上車直接補眠，司機會帶你們直奔芭達雅海鮮名店。</p>
+                            <p class="text-base text-latte leading-relaxed mt-2">回 GO Hotel 拿大行李上車直接補眠，司機直達芭達雅飯店大廳最省力！</p>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-3" data-type="stay" data-duration="90" data-travel="15">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-4" data-type="checkin" data-fixed-time="14:00" data-duration="150" data-travel="30">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-utensils text-peach"></i> 午餐：Pupen Seafood 巨蟹海鮮</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-cake-candles text-peach"></i> Ana Anan Check-in、免費下午茶＆泳池耍廢</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-van-shuttle"></i> 包車直接停門口</span>
-                                <a href="https://maps.google.com/?q=Pupen+Seafood+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
-                            </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🍽️ 【芭達雅必吃名店】門口有一隻超大螃蟹雕像！**必點：咖哩炒蟹（超下飯）、泰式生蝦（沾海鮮醬超爽）、烤大頭蝦、冬蔭功海鮮湯**。吃完叫 Bolt 前往飯店。</p>
-                            </div>
-                        </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-4" data-type="checkin" data-fixed-time="14:45" data-duration="60" data-travel="15">
-                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
-                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">Ana Anan Check-in & 耍廢</div>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 15 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-water-ladder"></i> 房客免費享用至 16:30</span>
                                 <a href="https://maps.google.com/?q=Ana+Anan+Resort+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 飯店導航</a>
                             </div>
                             <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">📸 換泳裝去「雙層無邊際泳池」狂拍美照！這裡隨便拍都有海島大片感，傍晚可以留意飯店酒吧有沒有 Happy Hour 買一送一。</p>
+                                <p class="text-base text-coffee leading-relaxed">🍰 【房客專屬福利】辦理入住後直接免費享用飯店下午茶！換泳裝衝「<b>雙層無邊際泳池</b>」狂拍海島渡假大片！</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d2-5" data-type="stay" data-duration="75" data-travel="15">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-5" data-type="stay" data-duration="120" data-travel="30">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-martini-glass-citrus text-peach"></i> 飯店房客專屬免費 Happy Hour</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-champagne-glasses"></i> 飯店內 Lounge / 酒吧</span>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
+                                <p class="text-base text-coffee leading-relaxed">🍹 房客免費使用！一邊吹海風看落日夕陽，一邊享用微醺調酒與輕食小點，鬆弛感直接拉滿。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d2-6" data-type="stay" data-duration="75" data-travel="15">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> Savanna 按摩 (Ana Anan旁)</div>
@@ -675,426 +701,519 @@
                                 <a href="https://maps.google.com/?q=Savanna+Massage+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 按摩導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-peach/30">
-                                <p class="text-base text-coffee leading-relaxed">💆 【導遊推薦】Ana Anan 所在的 Na Jomtien 區有許多優質小店。這家評價穩定，做個 1 小時的「泰式全身按摩」，把搭飛機跟坐車的疲勞全部啪啪啪按掉！</p>
+                                <p class="text-base text-coffee leading-relaxed">💆 【導遊推薦】納中天（Na Jomtien）區評價穩定的好店！做個「泰式全身按摩」，把搭飛機跟長途坐車的疲勞一次按開。</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d2-6" data-type="stay" data-duration="120" data-travel="15">
-                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
-                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-martini-glass text-peach"></i> 晚餐：Cave Beach Club 洞穴海灘</div>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 15 分)</span>
-                                <a href="https://maps.google.com/?q=Cave+Beach+Club+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
-                            </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🍷 波西米亞風的海景餐廳，晚上點燈後超級浪漫、氣氛滿分！記得提早請飯店幫忙叫車，回程也比較難叫車，可以直接請餐廳櫃台幫忙叫。</p>
-                            </div>
-                        </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d2-7" data-type="stay" data-duration="60" data-travel="15">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d2-7" data-type="stay" data-duration="60" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-leaf text-matcha"></i> 睡前放鬆：Candyland Pattaya</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt 回飯店周邊 (約 10 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 從按摩店搭 Bolt (約 10 分)</span>
                                 <a href="https://maps.google.com/?q=Candyland+Pattaya" target="_blank" class="bg-white border border-matcha px-3 py-1.5 rounded-md text-sm font-bold text-matcha shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-matcha/30">
-                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】位在中天海灘區，裝潢超級可愛舒適的 Lounge。吃完晚餐過來，初學者請向店員表明「First Time」，抽完微醺搭短程車回飯店直接秒睡！</p>
+                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】裝潢可愛舒適的 Lounge。初學者記得主動向店員表明「First Time」，微醺結束搭短程 Bolt 回飯店直接秒睡！</p>
                             </div>
                         </div>
                     </div>
                 </details>
 
-                <!-- Day 3 -->
+                <!-- ======================= Day 3 ======================= -->
                 <details class="ins-card group day-container" data-start-time="09:40">
                     <summary class="p-6 font-bold text-coffee cursor-pointer flex justify-between items-center list-none text-xl sm:text-2xl">
-                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base">Day 3</span> 12/21(一) 芭達雅精華與微醺日</span>
-                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte"></i>
+                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base shrink-0 whitespace-nowrap">Day 3</span> 12/21(一) 芭達雅精華與微醺日</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte shrink-0"></i>
                     </summary>
-                    <div class="p-6 pt-0 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
+                    <div class="p-6 pt-4 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d3-0" data-type="meetup" data-duration="0" data-travel="40">
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug">飯店大廳集合 ➔ 出發真理寺</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 40 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 09:30 先叫 Bolt (車程約 35-45 分)</span>
                             </div>
+                            <p class="text-base text-latte leading-relaxed mt-2">💡 納中天較偏遠，等車需 5～10 分，建議 09:30 就在大廳先叫車（約 220～280 THB/車）。</p>
                         </div>
+
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d3-1" data-type="stay" data-duration="120" data-travel="15">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">真理寺參觀</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">真理寺 (Sanctuary of Truth) 參觀</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
                                 <a href="https://maps.google.com/?q=Sanctuary+of+Truth+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 景點導航</a>
                             </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">⚠️ 【服裝嚴格規定】全木造無釘子的神殿！男女皆不可露肩、不可穿短褲短裙過膝上（門口可租借沙龍）。<br>📸 【必拍點】從外圍木棧道平台由上往下拍全景最震撼，內部木雕也極度精緻。</p>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2 text-base text-coffee leading-relaxed">
+                                <p>⚠️ <b>【服裝鐵則】</b>必須穿過膝長裙／長褲、不可露肩、不可中空露肚（不符規定現場需另付費租沙龍）。</p>
+                                <p>👘 <b>【泰服拍照攻略】</b>欲穿泰服建議<b>直接在真理寺園區內租借</b>（約 450～500 THB，免收外帶服裝入園費且符合規範）；早上出門前大家先自己盤好髮、化好妝，現場換裝最精緻！<b>12:10 往大門口停車場移動叫車。</b></p>
                             </div>
                         </div>
+
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d3-2" data-type="stay" data-duration="150" data-travel="15">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-bag-shopping"></i> Terminal 21 午餐與放風</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-bag-shopping"></i> Terminal 21 午餐＆美妝先鋒採購</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 15 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (約 12-15 分)</span>
                                 <a href="https://maps.google.com/?q=Terminal+21+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 百貨導航</a>
                             </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🍽️ 【省錢必吃】直奔 3F 的「Pier 21 美食街」，先去櫃檯儲值卡片，裡面的小吃(泰式炒河粉、芒果糯米飯) 便宜到哭又衛生！<br>📸 每層樓都是不同國家造景(巴黎鐵塔、東京鳥居)，非常好拍。集合建議約在 G 樓巴黎鐵塔下。</p>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2 text-base text-coffee leading-relaxed">
+                                <p>🍽️ <b>【必吃】</b>3F <b>Pier 21 美食街</b>（先買儲值卡，必點芒果糯米飯、船麵）、2F <b>After You 泰奶刨冰</b>、手標泰奶。</p>
+                                <p>💄 <b>【美妝先鋒＆必買】</b>MF 層 <b>EVEANDBOY</b>（人少好試色，先把 4U2、Browit、Laglace 等泰妝買齊）、GF 層 <b>Gentlewoman</b> 帆布包。</p>
+                                <p>🌀 <b>【男生備案｜戰鬥陀螺 X】</b>館內也有玩具專櫃，女生試色時男生可以先來探路看看正版 TAKARA TOMY 貨況！</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d3-3" data-type="stay" data-duration="75" data-travel="15">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d3-3" data-type="stay" data-duration="75" data-travel="25">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> Let's Relax Spa (Terminal 21)</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 直接在百貨公司內</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 百貨館內同棟移動</span>
                                 <span class="bg-white border border-borderCream px-2 py-1 rounded-md text-sm font-bold text-coffee shadow-sm">約 800 THB</span>
                                 <a href="https://maps.google.com/?q=Let's+Relax+Spa+Terminal+21+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 按摩導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-peach/30">
-                                <p class="text-base text-coffee leading-relaxed">💆 泰國最知名的正派連鎖品牌。逛完百貨腿一定超酸，直接去按個 1 小時的肩頸或腳底按摩，環境極佳且明碼標價！(建議提早預約)</p>
+                                <p class="text-base text-coffee leading-relaxed">💆 泰國正派連鎖名店（建議提前預約）。⚠️ <b>【趕場警報】16:35 一結束立刻衝往指定上車點叫車，切勿逗留！</b>傍晚車潮多，搭 Bolt 約 25～35 分。</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d3-4" data-type="fixed" data-fixed-time="17:00" data-duration="120" data-travel="15">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d3-4" data-type="fixed" data-fixed-time="17:00" data-duration="120" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-martini-glass-citrus text-peach"></i> Glass House 夕陽海景晚餐</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-martini-glass-citrus text-peach"></i> Glass House Boho 夕陽海景晚餐</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 20 分)</span>
-                                <a href="https://maps.google.com/?q=The+Glass+House+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (約 25-35 分)</span>
+                                <a href="https://maps.google.com/?q=The+Glass+House+Boho+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
                             </div>
                             <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🍷 芭達雅最美夕陽餐廳！強烈建議預約時指定「Seaside 沙灘區」，吹著海風吃精緻泰菜，享受超美的火燒雲晚霞。</p>
+                                <p class="text-base text-coffee leading-relaxed">📌 <b>【已訂位確認】17:00 / 4 位 / 大名 Khun Liu</b>，最晚 <b>17:15 必須報到</b>，現場出示確認訊息即可！超美海灘波西米亞風，吹海風看絕美火燒雲夕陽。</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d3-5" data-type="stay" data-duration="90" data-travel="20">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d3-5" data-type="stay" data-duration="105" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug">芭達雅步行街 (Walking Street)</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 10 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 18:50 先叫 Bolt (約 20-25 分)</span>
                                 <a href="https://maps.google.com/?q=Walking+Street+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 街口導航</a>
                             </div>
                             <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">白天跟晚上的氛圍完全不同。吃完晚餐過來感受繁華的夜生活，走到底就能看到芭達雅的經典地標 Pattaya City 招牌！</p>
+                                <p class="text-base text-coffee leading-relaxed">💡 定位在<b>北側入口下車</b>，一路往南逛到南端出口拍經典 Pattaya City 招牌，動線最順不走回頭路！</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d3-6" data-type="stay" data-duration="60" data-travel="15">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d3-6" data-type="stay" data-duration="80" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-leaf text-matcha"></i> 睡前放鬆：Exotics Pattaya Lounge</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行街周邊 (步行或搭車)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行街南端步行 5-8 分即達</span>
                                 <a href="https://maps.google.com/?q=Exotics+Pattaya+Lounge" target="_blank" class="bg-white border border-matcha px-3 py-1.5 rounded-md text-sm font-bold text-matcha shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-matcha/30">
-                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】這間主打 Social Club 概念，Lounge 區甚至還有 PS5 可以玩。逛完步行街過來抽個微醺，搭車回飯店直接洗澡秒睡，完美壓軸！</p>
+                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】從步行街南端沿 South Pattaya Rd 走過去免叫車，店內還有 PS5 可玩！<b>22:05 站店門口明顯處叫 Bolt（約 20 分）</b>回 Ana Anan 洗澡秒睡。</p>
                             </div>
                         </div>
                     </div>
                 </details>
 
-                <!-- Day 4 (有 A/B 方案切換) -->
+                <!-- ======================= Day 4 ======================= -->
                 <details class="ins-card group day-container" data-start-time="10:30">
                     <summary class="p-6 font-bold text-coffee cursor-pointer flex justify-between items-center list-none text-xl sm:text-2xl">
-                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base">Day 4</span> 12/22(二) 網美抉擇與 SPA 日</span>
-                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte"></i>
+                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base shrink-0 whitespace-nowrap">Day 4</span> 12/22(二) 網美抉擇與 SPA 日</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte shrink-0"></i>
                     </summary>
-                    <div class="p-6 pt-0 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
+                    <div class="p-6 pt-4 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d4-0" data-type="meetup" data-duration="0" data-travel="15">
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug">自然醒 ➔ 飯店大廳集合出發</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 15 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 3-10 分)</span>
                             </div>
                         </div>
                         
-                        <!-- 互動式 A/B 方案切換區塊 -->
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-oatmeal/40 p-5 rounded-r-xl" id="d4-1" data-type="stay" data-duration="120" data-travel="15">
+                        <!-- 互動式 A/B 方案切換區塊 1：網美景點 -->
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-oatmeal/40 p-5 rounded-r-xl" id="d4-1" data-type="stay" data-duration="120" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl mt-1 mb-3"><i class="fa-solid fa-camera-retro text-latte"></i> 網美行程抉擇 (請在車上討論)</div>
+                            <div class="font-bold text-coffee text-xl mt-1 mb-3"><i class="fa-solid fa-camera-retro text-latte"></i> 網美景點二選一 (請在車上討論)</div>
                             
-                            <!-- 切換器 -->
                             <select class="w-full bg-white border-2 border-borderCream text-coffee text-base font-bold rounded-xl p-3 outline-none shadow-sm mb-4" onchange="toggleOption(this, 'opt-benedict', 'opt-tutu')">
-                                <option value="A">👉 方案 A：House of Benedict (吹冷氣棚拍)</option>
+                                <option value="A">👉 方案 A（首推）：House of Benedict (吹冷氣棚拍)</option>
                                 <option value="B">👉 方案 B：Tutu Beach (戶外粉紅沙灘)</option>
                             </select>
                             
-                            <!-- 選項 A 內容 -->
                             <div id="opt-benedict" class="border-l-4 border-latte pl-4">
                                 <a href="https://maps.google.com/?q=House+of+Benedict+Pattaya" target="_blank" class="mb-2 inline-block bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航 House of Benedict</a>
-                                <p class="text-base text-coffee leading-relaxed font-bold">適合不想流汗的你們！</p>
-                                <p class="text-base text-latte leading-relaxed mt-1">冷氣極強的超浮誇網美攝影棚。門票約 200 THB，每個角落都超好拍（有復古風、旋轉木馬等造景），裡面有賣咖啡跟小點心。</p>
+                                <p class="text-base text-coffee leading-relaxed font-bold">室內超強冷氣棚拍，流汗零負擔！</p>
+                                <p class="text-base text-latte leading-relaxed mt-1">歐風華麗造景（復古風、旋轉木馬等）跟海景做出區隔，門票約 200 THB，每個角落都超好拍。</p>
                             </div>
-                            <!-- 選項 B 內容 -->
                             <div id="opt-tutu" class="border-l-4 border-peach pl-4 hidden">
                                 <a href="https://maps.google.com/?q=Tutu+Beach+Pattaya" target="_blank" class="mb-2 inline-block bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航 Tutu Beach</a>
-                                <p class="text-base text-coffee leading-relaxed font-bold">適合想拍海島度假風的你們！</p>
-                                <p class="text-base text-latte leading-relaxed mt-1">IG 上超知名的粉紅沙灘咖啡廳！點杯飲料坐在粉紅懶骨頭上看海，非常 Chill（但白天偏熱，記得擦防曬），拍照超級有渡假感。</p>
+                                <p class="text-base text-coffee leading-relaxed font-bold">就在飯店隔壁超近的粉紅沙灘！</p>
+                                <p class="text-base text-latte leading-relaxed mt-1">IG 超紅粉紅懶骨頭沙灘咖啡廳，拍照超有海島度假感（但白天較曬，記得擦防曬）。</p>
                             </div>
                         </div>
-                        
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d4-2" data-type="stay" data-duration="90" data-travel="15">
+
+                        <!-- 互動式 A/B 方案切換區塊 2：午餐 / 免費午茶 -->
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-oatmeal/40 p-5 rounded-r-xl" id="d4-2" data-type="stay" data-duration="120" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-utensils"></i> 午餐：The Oxygen Pattaya</div>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 15 分)</span>
-                                <a href="https://maps.google.com/?q=The+Oxygen+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
+                            <div class="font-bold text-coffee text-xl mt-1 mb-3"><i class="fa-solid fa-utensils text-peach"></i> 午餐安排：免費午茶 或 海鮮備案</div>
+                            
+                            <select class="w-full bg-white border-2 border-borderCream text-coffee text-base font-bold rounded-xl p-3 outline-none shadow-sm mb-4" onchange="toggleOption(this, 'opt-d4-tea', 'opt-d4-pupen')">
+                                <option value="A">👉 方案 A（主選）：回 Ana Anan 免費下午茶＆泳池耍廢</option>
+                                <option value="B">👉 方案 B（免訂位備案）：Pupen Seafood 巨蟹海鮮</option>
+                            </select>
+
+                            <div id="opt-d4-tea" class="border-l-4 border-latte pl-4">
+                                <p class="text-base text-coffee leading-relaxed font-bold">省錢又鬆弛的渡假吃法！</p>
+                                <p class="text-base text-latte leading-relaxed mt-1">直接回飯店利用<b>房客免費下午茶</b>當午餐，順便回泳池或房間吹海風放空，儲備體力去泡湯。</p>
                             </div>
-                            <p class="text-base text-latte leading-relaxed mt-2">佔地超大的峇里島風海景餐廳，餐點有水準，每一個座位區都超有網美感。吃飽喝足剛好去泡溫泉！</p>
+                            <div id="opt-d4-pupen" class="border-l-4 border-peach pl-4 hidden">
+                                <a href="https://maps.google.com/?q=Pupen+Seafood+Pattaya" target="_blank" class="mb-2 inline-block bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航 Pupen Seafood</a>
+                                <p class="text-base text-coffee leading-relaxed font-bold">離飯店僅 5 分鐘車程的巨蟹海鮮名店！</p>
+                                <p class="text-base text-latte leading-relaxed mt-1">如果覺得下午茶吃不飽，隨時可改來這吃正餐！必點：<b>咖哩炒蟹、泰式生蝦、烤大頭蝦</b>。</p>
+                            </div>
                         </div>
+
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d4-3" data-type="stay" data-duration="150" data-travel="20">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> 頂級水療：Yunomori Onsen (湯之森)</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 20 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (車程約 15-20 分)</span>
                                 <span class="bg-white border border-borderCream px-2 py-1 rounded-md text-sm font-bold text-coffee shadow-sm">約 1200 THB</span>
                                 <a href="https://maps.google.com/?q=Yunomori+Onsen+Pattaya" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 溫泉導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-peach/30">
-                                <p class="text-base text-coffee leading-relaxed">🧖‍♀️ 【保證正派高級】結合「日式裸湯溫泉」與「純泰式按摩」！建議先在 KKday 或 Klook 買好套票，環境極度幽靜，泡完溫泉再按個摩，直接上天堂。</p>
+                                <p class="text-base text-coffee leading-relaxed">🧖‍♀️ 【保證正派高級】含日式全裸大眾池＋1 小時純泰式按摩！<b>建議先在 KKday / Klook 買套票並提前預約 15:30 按摩時段</b>。<b>17:15 準時出來叫車回飯店。</b></p>
                             </div>
                         </div>
+
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d4-4" data-type="stay" data-duration="120" data-travel="10">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">Ana Anan 頂樓酒吧 & 外送晚餐</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">Ana Anan 免費 Happy Hour ＆ Over the Moon 頂樓酒吧</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt 回飯店 (車程約 15 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-martini-glass"></i> 飯店內雙重微醺</span>
                             </div>
-                            <p class="text-base text-latte leading-relaxed mt-2">回到飯店直上頂樓 Over the Moon，享受最無敵高空夕陽調酒！晚上餓了懶得出門，直接在頂樓叫 Grab 外送美食（打拋豬或炸雞）送到大廳吃即可。</p>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
+                                <p class="text-base text-coffee leading-relaxed">🍸 先享用房客免費夕陽微醺與輕食，再上頂樓 <b>Over the Moon</b> 拍無敵高空海景照小酌！晚上沒吃飽直接用 <b>Grab Food 點外送</b>送到大廳吃超方便。</p>
+                            </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d4-5" data-type="stay" data-duration="60" data-travel="10">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d4-5" data-type="stay" data-duration="60" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-leaf text-matcha"></i> 睡前放鬆：DANQ Pattaya</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行或搭 Bolt (約 10 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt 往返 (約 5-10 分)</span>
                                 <a href="https://maps.google.com/?q=DANQ+Pattaya" target="_blank" class="bg-white border border-matcha px-3 py-1.5 rounded-md text-sm font-bold text-matcha shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-matcha/30">
-                                <p class="text-base text-coffee leading-relaxed">🌿 在 Ana Anan 飯店周邊高質感的店面。喝完高空調酒如果想換個氣氛，睡前散步過來放鬆一下，為芭達雅的最後一晚畫下完美句點。</p>
+                                <p class="text-base text-coffee leading-relaxed">🌿 Ana Anan 周邊高質感店面，為芭達雅最後一晚畫下完美句點！回飯店後順手整理行李，準備隔天 <b>10:00 提早退房</b>。</p>
                             </div>
                         </div>
                     </div>
                 </details>
 
-                <!-- Day 5 -->
-                <details class="ins-card group day-container" data-start-time="11:30">
+                <!-- ======================= Day 5 ======================= -->
+                <details class="ins-card group day-container" data-start-time="10:00">
                     <summary class="p-6 font-bold text-coffee cursor-pointer flex justify-between items-center list-none text-xl sm:text-2xl">
-                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base">Day 5</span> 12/23(三) 曼谷盛宴與米其林宵夜</span>
-                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte"></i>
+                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base shrink-0 whitespace-nowrap">Day 5</span> 12/23(三) 寶可夢與曼谷盛宴</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte shrink-0"></i>
                     </summary>
-                    <div class="p-6 pt-0 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
+                    <div class="p-6 pt-4 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
                         <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-0" data-type="meetup" data-duration="0" data-travel="150">
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug">大廳集合退房 ➔ 包車返回曼谷</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-van-shuttle"></i> 專屬包車 (車程約 2.5 小時)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-van-shuttle"></i> 專屬包車 (車程約 2～2.5 小時)</span>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
+                                <p class="text-base text-coffee leading-relaxed">⚠️ <b>【重要異動提醒】出發時間已提前至 10:00！</b>務必提前通知包車司機更改接送時間，準時在大廳上車。</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-2" data-type="checkin" data-fixed-time="14:00" data-duration="45" data-travel="0">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-1" data-type="checkin" data-duration="25" data-travel="20">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">入住 Montien Hotel (Surawong)</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">Montien Hotel 寄放行李 ➔ 前往 centralwOrld</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt 赴 centralwOrld (約 15-20 分)</span>
                                 <a href="https://maps.google.com/?q=Montien+Hotel+Surawong+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 飯店導航</a>
                             </div>
-                            <p class="text-base text-latte leading-relaxed mt-2">這間老牌五星翻新後超美，位在熱鬧的 Silom 區，放行李稍作休息準備出門。</p>
+                            <p class="text-base text-latte leading-relaxed mt-2">12:30 抵飯店先預先登記並寄放行李（若可提早進房更好），隨即出發前往 centralwOrld。</p>
                         </div>
-                        
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d5-3" data-type="stay" data-duration="60" data-travel="30">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-2" data-type="stay" data-duration="60" data-travel="0">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-ice-cream text-peach"></i> centralwOrld 輕食墊胃 (留肚子吃大餐)</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <a href="https://maps.google.com/?q=centralwOrld+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 商場導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2 text-base text-coffee leading-relaxed">
+                                <p>🥪 <b>【墊胃首選｜千萬別吃太飽！】</b><br>
+                                • <b>7F｜After You（就在寶可夢中心樓上！）</b>：4 人合點 1 份泰奶刨冰或芒果糯米飯刨冰，吃完搭手扶梯下 6 樓超順！<br>
+                                • <b>Karun 泰奶 / 手標泰奶</b>：推泰奶界愛馬仕 Karun（40% 微糖金箔泰奶或冰沙）配小可頌。<br>
+                                • <b>7F 美食街／咖啡廳（% Arabica、Pacamara）</b>：想吃鹹食 4 人合點一盤打拋豬或炒河粉吃 3 分飽即可。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-3" data-type="stay" data-duration="145" data-travel="5">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">⚡ 曼谷寶可夢中心、戰鬥陀螺 X ＆ LV The Place</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-building"></i> centralwOrld 6F (C604/2)</span>
+                                <a href="https://maps.google.com/?q=centralwOrld+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2.5 text-base text-coffee leading-relaxed">
+                                <p>⚡ <b>【寶可夢中心排隊對策】</b>2026/12/1 新開幕！出發前 2～3 天滑粉專「<b>Pokémon Thailand</b>」確認：<br>
+                                • 若已改現場排隊：14:15 直接上 6 樓排，到 16:20 時間很充裕。<br>
+                                • 若聖誕週仍發手環／整理券：<b>13:15 一抵商場先衝 6 樓（或 1F 服務台）</b>確認現場候補！<br>
+                                • <b>必買限定款</b>：「手拿山竹的謝米」、泰服＆泰拳皮卡丘、銅象周邊（滿 2,000 THB 辦退稅）。</p>
+                                <p>🌀 <b>【男生買爆｜戰鬥陀螺 X (BEYBLADE X)】</b>同棟免繞路！遇上 2026 曼谷世界大賽貨源超齊，女生逛寶可夢時，男生衝 <b>Central 百貨兒童玩具層</b> 或 <b>Toys"R"Us</b> 掃貨（滿 2,000 THB 一樣可退稅）！</p>
+                                <p>👜 <b>16:25～16:30 走空中步道 2 分鐘</b>到對面 Gaysorn Amarin，順看 1F <b>LV The Place</b> 拍照。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-4" data-type="fixed" data-fixed-time="16:45" data-duration="135" data-travel="15">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-utensils text-peach"></i> Copper Beyond Buffet (17:00 場次)</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> Gaysorn Amarin 3F (16:45 報到)</span>
+                                <a href="https://maps.google.com/?q=Copper+Beyond+Buffet+Gaysorn+Amarin" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
+                                <p class="text-base text-coffee leading-relaxed">🥩 <b>【神級 Buffet】16:45 準時報到劃位，用餐至 19:00！</b>必吃：澳洲和牛船麵、松露酥皮濃湯、現開生蠔、干貝。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-5" data-type="stay" data-duration="75" data-travel="15">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">朱拉隆功夜市 (Banthat Thong Rd) ＆ 必比登小吃</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt (約 10-20 分)</span>
+                                <a href="https://maps.google.com/?q=Banthat+Thong+Road+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 夜市導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2 text-base text-coffee leading-relaxed">
+                                <p>🍢 <b>【吃貨戰區｜鎖定散步甜點＆外帶宵夜（別吃太撐等下要按摩）】</b><br>
+                                • <b>HAAB 炭火奶油雞蛋糕</b>：外酥內爆鹹香奶油，10 顆 4 人分剛剛好！<br>
+                                • <b>Everyday Thai Tea</b>：小男孩手沖泰奶（推 25% 少糖泰奶冰沙＋珍珠）。<br>
+                                • <b>Jae Wan 古早味甜品</b>：Lisa 同款火山仙草冰／薑汁豆花。<br>
+                                • <b>June Pang / Nueng Nom Nua</b>：焦糖厚切烤吐司配鮮奶冰（4 人分食 1 份）。<br>
+                                • <b>🥡 外帶宵夜</b>：陳瑞興鴨肉煲、Jeh O 媽媽麵、Longleng 魚丸麵、沙嗲豬肉串。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d5-6" data-type="stay" data-duration="60" data-travel="15">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> Health Land Sathorn 按摩</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Grab (車程約 10 分鐘)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 從夜市搭 Bolt 往南約 10 分</span>
                                 <span class="bg-white border border-borderCream px-2 py-1 rounded-md text-sm font-bold text-coffee shadow-sm">約 650 THB</span>
                                 <a href="https://maps.google.com/?q=Health+Land+Sathorn" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 按摩導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-peach/30">
-                                <p class="text-base text-coffee leading-relaxed">💆 【保證正派名店】趁著吃大餐前的空檔去。只要想找「絕對純、場地大、技術穩定」的按摩，去 Health Land 就對了，兩小時泰式古法按摩的 CP 值極高！</p>
+                                <p class="text-base text-coffee leading-relaxed">💆 【保證正派名店】📌 <b>記得把預約時間改為「20:45 / 4 位」！</b>場地大、技術穩，按完超級放鬆。</p>
                             </div>
                         </div>
 
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-4" data-type="fixed" data-fixed-time="16:15" data-duration="135" data-travel="30">
-                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
-                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">Copper Beyond Buffet (Amarin店)</div>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-train"></i> 搭 BTS 到 Chit Lom 站 (約20分)</span>
-                                <a href="https://maps.google.com/?q=Copper+Beyond+Buffet+Gaysorn+Amarin" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
-                            </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🥩 【神級 Buffet】⚠️ 預約 16:45 的場次，**必須提早 15-30 分鐘報到排隊進場**！<br>🍽️ 【必吃清單】澳洲和牛船麵、松露酥皮濃湯、生蠔。<br>📸 1F 是爆紅的 **LV The Place 咖啡廳與展覽**，吃飽可以順便瘋狂拍照。</p>
-                            </div>
-                        </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d5-5" data-type="stay" data-duration="120" data-travel="15">
-                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
-                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">朱拉隆功夜市 ＆ 必比登小吃</div>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Grab/嘟嘟車 (車程約 10 分)</span>
-                                <a href="https://maps.google.com/?q=Chula+Soi+5+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 夜市導航</a>
-                            </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🍜 【吃貨戰區】就算在 Copper 吃飽了，也一定要來這感受年輕人的活力！必買「Sweet Time 甜湯」或排隊吃「班蘭葉爆漿吐司」。</p>
-                            </div>
-                        </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d5-6" data-type="stay" data-duration="60" data-travel="15">
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d5-7" data-type="stay" data-duration="60" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-leaf text-matcha"></i> 睡前放鬆：Euphoria Cannabis</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Grab 回飯店周邊 (約 10 分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 離 Montien 飯店超近</span>
                                 <a href="https://maps.google.com/?q=Euphoria+Cannabis+Silom" target="_blank" class="bg-white border border-matcha px-3 py-1.5 rounded-md text-sm font-bold text-matcha shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-matcha/30">
-                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】24小時營業，這間是專業醫療級大麻店，離你們 Montien 飯店超級近。逛完夜市搭車回這區合法放鬆，結束直接走回飯店睡覺，絕對安全！</p>
+                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】24H 營業醫療級大麻店，結束直接步行回 Montien 飯店吃夜市宵夜睡覺，安全又方便！</p>
                             </div>
                         </div>
                     </div>
                 </details>
 
-                <!-- Day 6 -->
+                <!-- ======================= Day 6 ======================= -->
                 <details class="ins-card group day-container" data-start-time="10:00">
                     <summary class="p-6 font-bold text-coffee cursor-pointer flex justify-between items-center list-none text-xl sm:text-2xl">
-                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base">Day 6</span> 12/24(四) 曼谷文青與掃貨全開</span>
-                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte"></i>
+                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base shrink-0 whitespace-nowrap">Day 6</span> 12/24(四) 🎂 生日與掃貨全開</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte shrink-0"></i>
                     </summary>
-                    <div class="p-6 pt-0 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-0" data-type="meetup" data-duration="0" data-travel="20">
+                    <div class="p-6 pt-4 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-0" data-type="meetup" data-duration="0" data-travel="25">
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">大廳集合 ➔ 搭 MRT 赴老城區</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">大廳集合 ➔ 搭 Bolt 赴臘腸狗咖啡廳</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-train"></i> 步行至 MRT Samyan 站</span>
-                            </div>
-                        </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-1" data-type="stay" data-duration="150" data-travel="30">
-                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
-                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug">嵩越路 (Song Wat) 復古漫步</div>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-train"></i> 搭 MRT 到 Wat Mangkon 站 (約15分)</span>
-                                <a href="https://maps.google.com/?q=Song+Wat+Road+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 街區導航</a>
-                            </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">📸 【必拍推薦】這區是曼谷最新文青聚落！保留了百年老屋，路上很多文創小店與泰服租借，隨便一面牆都非常出片，可以找間咖啡廳坐坐。</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Day 6 互動式 A/B 方案切換區塊 -->
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-oatmeal/40 p-5 rounded-r-xl" id="d6-2" data-type="stay" data-duration="180" data-travel="20">
-                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
-                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl mt-1 mb-3"><i class="fa-solid fa-bag-shopping text-latte"></i> 曼谷商場大抉擇 (擇一前往)</div>
-                            
-                            <select class="w-full bg-white border-2 border-borderCream text-coffee text-base font-bold rounded-xl p-3 outline-none shadow-sm mb-4" onchange="toggleOption(this, 'opt-emsphere', 'opt-iconsiam')">
-                                <option value="A">👉 方案 A：EmSphere (最新潮/奶油熊)</option>
-                                <option value="B">👉 方案 B：ICONSIAM (室內水上市場/超浮誇)</option>
-                            </select>
-                            
-                            <div id="opt-emsphere" class="border-l-4 border-latte pl-4">
-                                <div class="flex flex-wrap items-center gap-2 mb-2">
-                                    <span class="bg-white px-2 py-1 rounded-md text-sm font-bold text-latte border border-borderCream"><i class="fa-solid fa-train"></i> 搭 MRT 轉 BTS 到 Phrom Phong</span>
-                                    <a href="https://maps.google.com/?q=EmSphere+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
-                                </div>
-                                <p class="text-base text-coffee leading-relaxed font-bold">年輕人必逛曼谷最新頂流商場！</p>
-                                <p class="text-base text-latte leading-relaxed mt-1">G 樓有泰國國民巨星 **Butterbear 奶油熊**。午餐直接在這裡「地獄級選擇障礙」的超狂美食街解決，全都是名店！</p>
-                            </div>
-                            <div id="opt-iconsiam" class="border-l-4 border-peach pl-4 hidden">
-                                <div class="flex flex-wrap items-center gap-2 mb-2">
-                                    <span class="bg-white px-2 py-1 rounded-md text-sm font-bold text-latte border border-borderCream"><i class="fa-solid fa-train"></i> 搭乘 BTS 轉金線直達</span>
-                                    <a href="https://maps.google.com/?q=ICONSIAM+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
-                                </div>
-                                <p class="text-base text-coffee leading-relaxed font-bold">泰國最浮誇、華麗的指標性百貨！</p>
-                                <p class="text-base text-latte leading-relaxed mt-1">一樓直接把整個「水上市場」搬進室內！想吃各種泰國道地小吃、看水舞秀，來這裡準沒錯。</p>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 4 人直接搭 Bolt (約 20-25 分)</span>
                             </div>
                         </div>
 
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-3" data-type="stay" data-duration="120" data-travel="30">
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-1" data-type="stay" data-duration="80" data-travel="0">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">🐶 Woody Haus Cafe (巨型臘腸狗＆早午餐)</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-burger"></i> 週四正常營業 (10:00 開門)</span>
+                                <a href="https://maps.google.com/?q=Woody+Haus+Cafe+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 咖啡廳導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
+                                <p class="text-base text-coffee leading-relaxed">🍳 <b>【拍爆門口巨型臘腸狗公仔！】</b>必點：<b>雙層美式碎牛肉起司漢堡（Double Smash Burger）</b>、花生醬培根漢堡、手打奶昔與冰美式。<br>💡 建議 4 人合點 2～3 份漢堡＋薯條吃 7 分飽，留肚子給下一站嵩越路！</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-2" data-type="stay" data-duration="90" data-travel="30">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug">嵩越路 (Song Wat) 復古漫步＆老城美食</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt 過來 (約 8-10 分)</span>
+                                <a href="https://maps.google.com/?q=Song+Wat+Road+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 街區導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2 text-base text-coffee leading-relaxed">
+                                <p>📸 逛百年老宅文青選物店、拍塗鴉壁畫！</p>
+                                <p>🍜 <b>【老城午餐巡禮】</b><br>
+                                • <b>Gu Long Bao 古籠包</b>：百年手工大肉包、黑芝麻包、鹹蛋黃流沙包。<br>
+                                • <b>Lim Lao Ngow 林老五魚丸麵</b>：米其林必比登推薦！必點手工彈牙魚丸乾拌麵＋炸魚皮。<br>
+                                • <b>Eiah Sae 益生老店／FV</b>：傳統泰式冰咖啡配咖椰吐司，或老宅網美泰式甜品。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-3" data-type="stay" data-duration="150" data-travel="0">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-bag-shopping text-peach"></i> Siam 商圈美妝旗艦店大掃貨</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Bolt 至 Siam Square One (約 20-30 分)</span>
+                                <a href="https://maps.google.com/?q=Siam+Square+One+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 商圈導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach space-y-2 text-base text-coffee leading-relaxed">
+                                <p>💄 <b>【美妝鐵三角｜全在步行 3 分鐘內】</b><br>
+                                1. <b>EVEANDBOY 旗艦店</b>（Siam Square One LG 樓）<br>
+                                2. <b>Beautrium 旗艦店</b>（超多買一送一）<br>
+                                3. <b>Multy Beauty</b>（整棟粉紅韓泰彩妝）<br>
+                                🧾 <b>省錢秘訣：4 人集中結帳湊滿 2,000 THB 辦退稅！</b></p>
+                                <p>🌀 <b>【戰鬥陀螺 X 補貨＆奶油熊】</b>男生可順路去對面 <b>Siam Paragon 玩具部</b>補貨，並順看 G 樓 Butterbear 奶油熊！</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d6-4" data-type="stay" data-duration="145" data-travel="5">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
                             <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-cart-shopping"></i> Big C Rajdamri 旗艦店大採買</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-train"></i> 搭 BTS 到 Chit Lom 站 (約15分)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 走空中步道約 10-12 分最快！</span>
                                 <a href="https://maps.google.com/?q=Big+C+Supercenter+Rajdamri" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 超市導航</a>
                             </div>
                             <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🛒 直奔 2F/3F 狂掃伴手禮 (泰式奶茶、海苔、魷魚片、百吉牌Pocky)。<br>⚠️ 【避坑提醒】**買完絕對不要自己提上捷運！**請直接用 Grab 叫大車(XL)把戰利品載回飯店放。</p>
+                                <p class="text-base text-coffee leading-relaxed">🛒 傍晚大塞車，走 <b>Ratchaprasong Skywalk 天橋</b>過去最快！直奔 2F/3F 狂掃伴手禮（玩具區也有戰鬥陀螺 X 可最後補貨）。<br>⚠️ <b>【避坑提醒】買完直接叫 Grab XL 大車把戰利品載回飯店放，絕不要自己提上捷運！</b></p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d6-4" data-type="stay" data-duration="120" data-travel="15">
+
+                        <!-- 互動式 A/B 方案切換區塊：12/24 聖誕平安夜＋生日大餐 -->
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-oatmeal/40 p-5 rounded-r-xl" id="d6-5" data-type="stay" data-duration="25" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> 深層古法舒壓：Ruen Nuad Massage</div>
+                            <div class="font-bold text-coffee text-xl mt-1 mb-3"><i class="fa-solid fa-champagne-glasses text-peach"></i> 12/24 聖誕平安夜＋生日大餐 (雙方案)</div>
+                            
+                            <select class="w-full bg-white border-2 border-borderCream text-coffee text-base font-bold rounded-xl p-3 outline-none shadow-sm mb-4" onchange="toggleOption(this, 'opt-bday-dinner', 'opt-bday-bar')">
+                                <option value="A">👉 方案 A：18:45 先吃席隆區生日晚餐 ➔ 20:30 再按摩</option>
+                                <option value="B">👉 方案 B：維持 19:10 按摩 ➔ 21:10 高空酒吧慶生</option>
+                            </select>
+                            
+                            <div id="opt-bday-dinner" class="border-l-4 border-latte pl-4 space-y-2 text-base text-coffee leading-relaxed">
+                                <p class="font-bold">🌟 推薦調整 Forest Massage 預約為 20:30！</p>
+                                <p>• <b>Eat Me Restaurant</b>（Convent Rd，走 1 分鐘到按摩店！浪漫亞洲融合菜＋調酒，務必線上訂位）<a href="https://maps.google.com/?q=Eat+Me+Restaurant+Bangkok" target="_blank" class="text-peach font-bold underline ml-1">導航</a></p>
+                                <p>• <b>Baan Somtum Sathorn</b>（米其林必比登高質感東北菜，人均 400～600 THB）<a href="https://maps.google.com/?q=Baan+Somtum+Sathorn" target="_blank" class="text-peach font-bold underline ml-1">導航</a></p>
+                                <p>• <b>建興酒家 Somboon Seafood</b>（Surawong 總店，飯店走路 3 分鐘！必吃咖哩炒蟹）<a href="https://maps.google.com/?q=Somboon+Seafood+Surawong" target="_blank" class="text-peach font-bold underline ml-1">導航</a></p>
+                            </div>
+                            <div id="opt-bday-bar" class="border-l-4 border-peach pl-4 hidden space-y-2 text-base text-coffee leading-relaxed">
+                                <p class="font-bold">🥂 18:45 先在飯店附近吃輕食墊胃，21:10 按完摩衝高空慶生！</p>
+                                <p>• <b>Tichuca Rooftop Bar</b>（超紅水母高空酒吧）<a href="https://maps.google.com/?q=Tichuca+Rooftop+Bar" target="_blank" class="text-peach font-bold underline ml-1">導航</a></p>
+                                <p>• <b>Scarlett Wine Bar & Restaurant</b>（席隆高空景觀餐酒館，有豐盛冷肉起司拼盤與牛排）<a href="https://maps.google.com/?q=Scarlett+Wine+Bar+Bangkok" target="_blank" class="text-peach font-bold underline ml-1">導航</a></p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d6-6" data-type="stay" data-duration="120" data-travel="15">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> 深層古法舒壓：Forest Massage Parlour</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 搭 Grab 從飯店出發 (約 10 分)</span>
-                                <span class="bg-white border border-borderCream px-2 py-1 rounded-md text-sm font-bold text-coffee shadow-sm">約 600 THB</span>
-                                <a href="https://maps.google.com/?q=Ruen+Nuad+Massage+Studio" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 按摩導航</a>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 席隆區步行或短程 Bolt</span>
+                                <a href="https://maps.google.com/?q=Forest+Massage+Parlour+Silom+Bangkok" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 按摩導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-peach/30">
-                                <p class="text-base text-coffee leading-relaxed">💆 【保證正派名店】隱身在 Convent Road (離你們 Montien 飯店超近) 的傳統木屋，評價極高。走了一整天路，來這裡把全身的疲勞徹底按掉！</p>
+                                <p class="text-base text-coffee leading-relaxed">💆 【替代已歇業 Ruen Nuad】同在席隆區飯店附近的正派口碑名店！建議提前預約 2 小時療程（若選方案 A 晚餐，記得將預約改為 20:30）。</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d6-5" data-type="stay" data-duration="60" data-travel="10">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-matcha/10 p-5 rounded-r-xl border border-dashed border-matcha" id="d6-7" data-type="stay" data-duration="60" data-travel="0">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-leaf text-matcha"></i> 睡前放鬆：CANNABIS TWINS</div>
+                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-leaf text-matcha"></i> 睡前放鬆：CANNABIS TWINS (Silom)</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行或搭 Grab (約 5-10 分)</span>
-                                <a href="https://maps.google.com/?q=CANNABIS+TWINS+Dispensary" target="_blank" class="bg-white border border-matcha px-3 py-1.5 rounded-md text-sm font-bold text-matcha shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行或短程 Bolt (營業至 02:00)</span>
+                                <a href="https://maps.google.com/?q=CANNABIS+TWINS+Dispensary+Silom" target="_blank" class="bg-white border border-matcha px-3 py-1.5 rounded-md text-sm font-bold text-matcha shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-matcha/30">
-                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】按摩完全身舒暢，散步過來這間評價極高、備有 PS5 的 Lounge。抽完直接走回 Montien 飯店，結束在泰國的最後一個夜晚！</p>
+                                <p class="text-base text-coffee leading-relaxed">🌿 【2026 嚴選合法店】備有 PS5 且營業至凌晨 02:00！結束輕鬆回 Montien Hotel 整理戰利品，享受泰國最後一晚。</p>
                             </div>
                         </div>
                     </div>
                 </details>
 
-                <!-- Day 7 -->
-                <details class="ins-card group day-container" data-start-time="10:00">
+                <!-- ======================= Day 7 ======================= -->
+                <details class="ins-card group day-container" data-start-time="09:45">
                     <summary class="p-6 font-bold text-coffee cursor-pointer flex justify-between items-center list-none text-xl sm:text-2xl">
-                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base">Day 7</span> 12/25(五) 米其林雞飯與滿載而歸</span>
-                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte"></i>
+                        <span class="flex items-center gap-3"><span class="bg-coffee text-cream px-3 py-1 rounded-lg text-base shrink-0 whitespace-nowrap">Day 7</span> 12/25(五) 米其林雞飯與滿載而歸</span>
+                        <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180 text-latte shrink-0"></i>
                     </summary>
-                    <div class="p-6 pt-0 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d7-1" data-type="stay" data-duration="90" data-travel="10">
+                    <div class="p-6 pt-4 space-y-7 border-t-2 border-dashed border-borderCream mt-2">
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d7-1" data-type="stay" data-duration="60" data-travel="15">
                             <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-utensils"></i> Ruenton 米其林海南雞飯</div>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-building"></i> 就在飯店一樓</span>
-                                <a href="https://maps.google.com/?q=Ruenton+Montien+Surawong" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
-                            </div>
-                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
-                                <p class="text-base text-coffee leading-relaxed">🍽️ 連年獲得米其林必比登推薦，這家海南雞飯的雞肉超級軟嫩，沾醬也是一絕。吃完剛好回房間收行李退房，把大行李寄放櫃台。</p>
-                            </div>
-                        </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha bg-peach/10 p-5 rounded-r-xl border border-dashed border-peach" id="d7-2" data-type="stay" data-duration="60" data-travel="15">
-                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
-                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> Lek Massage 最後的腳底按摩</div>
+                            <div class="font-bold text-coffee text-xl leading-snug flex items-center gap-2"><i class="fa-solid fa-spa text-peach"></i> 退房寄放行李 ➔ Lek Massage 腳底按摩</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
                                 <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-person-walking"></i> 步行約 5 分鐘</span>
                                 <span class="bg-white border border-borderCream px-2 py-1 rounded-md text-sm font-bold text-coffee shadow-sm">約 300 THB</span>
                                 <a href="https://maps.google.com/?q=Lek+Massage+Surawong" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 導航</a>
                             </div>
                             <div class="bg-white/80 p-4 rounded-xl mt-3 border border-peach/30">
-                                <p class="text-base text-coffee leading-relaxed">💆 趁著去機場前的空檔，走到飯店對面的 Lek Massage (正派連鎖)。按個 1 小時徹底消除這幾天的疲勞，準備搭機！</p>
+                                <p class="text-base text-coffee leading-relaxed">💆 睡飽辦退房並將大行李寄放櫃台，先走到飯店周邊的 Lek Massage (正派連鎖) 按個 1 小時，按完剛好走回飯店接 11:00 海南雞飯開門！</p>
                             </div>
                         </div>
-                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d7-3" data-type="travel" data-duration="60">
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d7-2" data-type="stay" data-duration="90" data-travel="15">
+                            <button onclick="toggleHideItem(this)" class="absolute -left-5 top-0 bg-white border border-borderCream w-10 h-10 rounded-full text-latte shadow-sm flex items-center justify-center hover:bg-gray-50 z-10"><i class="fa-regular fa-eye-slash"></i></button>
                             <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
-                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-plane-departure text-latte"></i> 12:45 準時出發 ➔ 前往 BKK 機場</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-utensils"></i> Ruenton 米其林海南雞飯</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 叫 Grab 或包車 (車程約 1 小時)</span>
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-building"></i> 就在 Montien 飯店一樓</span>
+                                <a href="https://maps.google.com/?q=Ruenton+Montien+Surawong" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 餐廳導航</a>
+                            </div>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
+                                <p class="text-base text-coffee leading-relaxed">🍽️ 連年米其林必比登推薦！<b>招牌海南雞飯單點時段 11:00 準時開賣</b>（11:00 前僅供應房客早餐），按完摩剛好直接入座不撲空！必點「<b>招牌海南雞飯</b>（四種沾醬一絕）」與「<b>蝦仁炒飯</b>」。</p>
+                            </div>
+                        </div>
+
+                        <div class="itinerary-item relative pl-6 border-l-[3px] border-matcha" id="d7-3" data-type="travel" data-duration="60" data-travel="0">
+                            <div class="text-base font-bold text-matcha time-display mb-1.5">運算中...</div>
+                            <div class="font-bold text-coffee text-xl leading-snug"><i class="fa-solid fa-plane-departure text-latte"></i> 12:45 準時出發 ➔ 前往 BKK 素萬那普機場</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="bg-oatmeal px-2 py-1 rounded-md text-sm font-bold text-latte"><i class="fa-solid fa-car"></i> 叫 Grab XL 或包車 (車程約 1 小時)</span>
                                 <a href="https://maps.google.com/?q=Suvarnabhumi+Airport" target="_blank" class="bg-white border border-borderCream px-3 py-1.5 rounded-md text-sm font-bold text-peach shadow-sm"><i class="fa-solid fa-location-dot"></i> 機場導航</a>
                             </div>
-                            <p class="text-base text-latte leading-relaxed mt-2">⚠️ 曼谷市區到機場務必抓 1 小時車程。13:45 抵達機場最剛好，留足 2 小時退稅與逛免稅店！(請務必再次檢查背包有無遺漏大麻相關物品，絕對不能帶上飛機！)</p>
+                            <div class="bg-oatmeal/50 p-4 rounded-xl mt-3 border-l-4 border-peach">
+                                <p class="text-base text-coffee leading-relaxed">🧾 <b>【VAT 退稅防雷】</b>13:45 抵機場最安心！托運行李「前」先帶退稅單（P.P.10）＋護照＋商品去 <b>4 樓海關蓋章</b>，過安檢後再去免稅區領現金！<br>🚨 <b>【終極檢查】務必再三檢查隨身與托運行李，絕不可遺留任何大麻相關物品或殘留物！</b></p>
+                            </div>
                         </div>
                     </div>
                 </details>
@@ -1210,7 +1329,7 @@
                     </li>
                     <li class="flex items-start gap-4">
                         <i class="fa-solid fa-bed text-peach mt-1 text-xl sm:text-2xl"></i>
-                        <div><span class="text-lg sm:text-xl">💆 按摩避坑警告 (曼谷區)</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2 font-normal">你們住的 Montien 飯店緊鄰 Patpong 紅燈區，周圍巷弄暗黑拉客店極多，請務必指名去 APP 行程內推薦的 Health Land、盲人按摩、或 Ruen Nuad 等正派名店！</p></div>
+                        <div><span class="text-lg sm:text-xl">💆 按摩避坑警告 (曼谷區)</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2 font-normal">你們住的 Montien 飯店緊鄰 Patpong 紅燈區，周圍巷弄暗黑拉客店極多，請務必指名去 APP 行程內推薦的 Health Land、Lek Massage、或 Forest Massage Parlour 等正派名店！</p></div>
                     </li>
                     <li class="flex items-start gap-4">
                         <i class="fa-solid fa-file-invoice-dollar text-matcha mt-1 text-xl sm:text-2xl"></i>
@@ -1265,11 +1384,11 @@
                     <div class="text-lg sm:text-xl font-bold text-coffee bg-oatmeal px-3 py-1.5 rounded-lg inline-block mb-2 mt-4">🎫 行程預約確認</div>
                     <label class="flex items-start gap-4 cursor-pointer">
                         <input type="checkbox" id="chk-book" class="checklist-cb w-6 h-6 mt-1 accent-matcha border-2 shrink-0" onchange="window.saveChecklist('chk-book', this.checked)">
-                        <div class="text-base sm:text-lg font-bold text-coffee flex-1 leading-relaxed">已確認：芭達雅包車聯絡人、Yunomori 溫泉套票憑證</div>
+                        <div class="text-base sm:text-lg font-bold text-coffee flex-1 leading-relaxed">已確認：芭達雅包車 (Day 5 改 10:00)、Yunomori 溫泉套票、Health Land (20:45) & Forest Massage 預約</div>
                     </label>
                     <label class="flex items-start gap-4 cursor-pointer">
                         <input type="checkbox" id="chk-copper" class="checklist-cb w-6 h-6 mt-1 accent-matcha border-2 shrink-0" onchange="window.saveChecklist('chk-copper', this.checked)">
-                        <div class="text-base sm:text-lg font-bold text-coffee flex-1 leading-relaxed">Copper Buffet (Amarin店) 與 Jeh O 媽媽麵訂位代碼</div>
+                        <div class="text-base sm:text-lg font-bold text-coffee flex-1 leading-relaxed">Copper Buffet (17:00場次) 與 Glass House Boho (17:00 / Khun Liu) 訂位代碼</div>
                     </label>
                 </div>
             </div>
