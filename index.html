@@ -458,20 +458,65 @@
             resDiv.innerHTML = resultHTML === '' ? '<div class="text-center text-lg font-bold text-coffee py-8 bg-oatmeal/30 rounded-xl">帳目結清，無人欠款！🎉</div>' : resultHTML;
         }
 
-        // 泰文語音朗讀（直接放給司機或店家聽）
-        window._lastTranslatedThai = '';
-        window.speakThai = (text) => {
-            const targetText = text || window._lastTranslatedThai;
-            if (!targetText) return;
-            if (!('speechSynthesis' in window)) return showToast('此瀏覽器不支援語音朗讀');
+        // 預先載入系統語音清單（解決 iPhone 首次點擊抓不到泰文語音的問題）
+        let cachedVoices = [];
+        if ('speechSynthesis' in window) {
+            const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // iOS 專用內建語音備援（避開 Safari cancel() 吃音 Bug）
+        function playWebSpeechThai(text) {
+            if (!('speechSynthesis' in window)) {
+                return showToast('此瀏覽器不支援語音，建議直接給對方看文字喔！');
+            }
             try {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(targetText);
+                const synth = window.speechSynthesis;
+                if (synth.speaking || synth.pending) synth.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                const voices = cachedVoices.length ? cachedVoices : (synth.getVoices() || []);
+                const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+                if (thVoice) utter.voice = thVoice;
                 utter.lang = 'th-TH';
                 utter.rate = 0.9;
-                window.speechSynthesis.speak(utter);
+                utter.volume = 1;
+                synth.speak(utter);
             } catch (e) {
                 showToast('語音播放失敗，建議直接給對方看文字喔！');
+            }
+        }
+
+        // 泰文語音朗讀（優先播真實泰文音檔，可突破 iPhone 靜音開關限制）
+        window._lastTranslatedThai = '';
+        window._ttsAudio = null;
+        window.speakThai = (text) => {
+            const targetText = (text || window._lastTranslatedThai || '').trim();
+            if (!targetText) return;
+
+            try {
+                if (window._ttsAudio) {
+                    window._ttsAudio.pause();
+                    window._ttsAudio = null;
+                }
+                const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q=${encodeURIComponent(targetText.slice(0, 180))}`;
+                const audio = new Audio(ttsUrl);
+                window._ttsAudio = audio;
+
+                let fallbackTriggered = false;
+                const triggerFallback = () => {
+                    if (fallbackTriggered) return;
+                    fallbackTriggered = true;
+                    playWebSpeechThai(targetText);
+                };
+
+                audio.onerror = triggerFallback;
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(triggerFallback);
+                }
+            } catch (e) {
+                playWebSpeechThai(targetText);
             }
         };
 
