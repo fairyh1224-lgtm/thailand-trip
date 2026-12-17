@@ -463,57 +463,57 @@
         if ('speechSynthesis' in window) {
             const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
             loadVoices();
-            window.speechSynthesis.onvoiceschanged = loadVoices;
-        }
-
-        // iOS 專用內建語音備援（避開 Safari cancel() 吃音 Bug）
-        function playWebSpeechThai(text) {
-            if (!('speechSynthesis' in window)) {
-                return showToast('此瀏覽器不支援語音，建議直接給對方看文字喔！');
-            }
-            try {
-                const synth = window.speechSynthesis;
-                if (synth.speaking || synth.pending) synth.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                const voices = cachedVoices.length ? cachedVoices : (synth.getVoices() || []);
-                const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
-                if (thVoice) utter.voice = thVoice;
-                utter.lang = 'th-TH';
-                utter.rate = 0.9;
-                utter.volume = 1;
-                synth.speak(utter);
-            } catch (e) {
-                showToast('語音播放失敗，建議直接給對方看文字喔！');
-            }
-        }
-
-        // 泰文語音朗讀（優先播真實泰文音檔，可突破 iPhone 靜音開關限制）
+        // 泰文語音朗讀（優先播真實泰文音檔，加上 no-referrer 避開 GitHub 封鎖，可突破 iPhone 靜音開關限制）
         window._lastTranslatedThai = '';
         window._ttsAudio = null;
         window.speakThai = (text) => {
             const targetText = (text || window._lastTranslatedThai || '').trim();
             if (!targetText) return;
 
+            const q = encodeURIComponent(targetText.slice(0, 180));
+            const audioUrls = [
+                `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q=${q}`,
+                `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=th&q=${q}`
+            ];
+
             try {
-                if (window._ttsAudio) {
-                    window._ttsAudio.pause();
-                    window._ttsAudio = null;
+                // 使用掛載在 DOM 上且設定 no-referrer 的 <audio>，避免 GitHub Pages 傳送 Referer 被 Google 擋掉
+                let audio = document.getElementById('thai-tts-player');
+                if (!audio) {
+                    audio = document.createElement('audio');
+                    audio.id = 'thai-tts-player';
+                    audio.setAttribute('referrerpolicy', 'no-referrer');
+                    audio.referrerPolicy = 'no-referrer';
+                    audio.setAttribute('playsinline', '');
+                    audio.style.display = 'none';
+                    document.body.appendChild(audio);
                 }
-                const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=th&q=${encodeURIComponent(targetText.slice(0, 180))}`;
-                const audio = new Audio(ttsUrl);
+                audio.pause();
                 window._ttsAudio = audio;
 
+                let urlIndex = 0;
                 let fallbackTriggered = false;
-                const triggerFallback = () => {
+
+                const tryNextOrFallback = () => {
+                    urlIndex += 1;
+                    if (urlIndex < audioUrls.length) {
+                        audio.src = audioUrls[urlIndex];
+                        const p = audio.play();
+                        if (p && typeof p.catch === 'function') {
+                            p.catch(tryNextOrFallback);
+                        }
+                        return;
+                    }
                     if (fallbackTriggered) return;
                     fallbackTriggered = true;
                     playWebSpeechThai(targetText);
                 };
 
-                audio.onerror = triggerFallback;
+                audio.onerror = tryNextOrFallback;
+                audio.src = audioUrls[0];
                 const playPromise = audio.play();
                 if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(triggerFallback);
+                    playPromise.catch(tryNextOrFallback);
                 }
             } catch (e) {
                 playWebSpeechThai(targetText);
