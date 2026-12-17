@@ -491,7 +491,19 @@
             }
         }
 
-        // 泰文語音朗讀（優先播真實泰文音檔，加上 no-referrer 避開 GitHub 封鎖，可突破 iPhone 靜音開關限制）
+        // 動態切換頁面 Referrer 政策（因瀏覽器 <audio> 標籤不支援 referrerpolicy，需透過 meta 暫時隱藏來源，Google TTS 才會正常回傳真實 MP3，突破 iPhone 靜音鍵限制）
+        let _referrerResetTimer = null;
+        function setPageReferrer(policy) {
+            let meta = document.querySelector('meta[name="referrer"]');
+            if (!meta) {
+                meta = document.createElement('meta');
+                meta.name = 'referrer';
+                document.head.appendChild(meta);
+            }
+            meta.content = policy;
+        }
+
+        // 泰文語音朗讀（優先播真實泰文 MP3 音檔，直接走媒體音量通道，就算 iPhone 開靜音模式也聽得到！）
         window._lastTranslatedThai = '';
         window._ttsAudio = null;
         window.speakThai = (text) => {
@@ -504,14 +516,22 @@
                 `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=th&q=${q}`
             ];
 
+            const scheduleReferrerRestore = () => {
+                if (_referrerResetTimer) clearTimeout(_referrerResetTimer);
+                _referrerResetTimer = setTimeout(() => {
+                    setPageReferrer('strict-origin-when-cross-origin');
+                }, 1500);
+            };
+
             try {
-                // 使用掛載在 DOM 上且設定 no-referrer 的 <audio>，避免 GitHub Pages 傳送 Referer 被 Google 擋掉
+                // 請求音檔前先暫時隱藏 Referer，避免 Google TTS 回傳 404 而退回吃靜音鍵的系統語音
+                if (_referrerResetTimer) clearTimeout(_referrerResetTimer);
+                setPageReferrer('no-referrer');
+
                 let audio = document.getElementById('thai-tts-player');
                 if (!audio) {
                     audio = document.createElement('audio');
                     audio.id = 'thai-tts-player';
-                    audio.setAttribute('referrerpolicy', 'no-referrer');
-                    audio.referrerPolicy = 'no-referrer';
                     audio.setAttribute('playsinline', '');
                     audio.style.display = 'none';
                     document.body.appendChild(audio);
@@ -519,31 +539,38 @@
                 audio.pause();
                 window._ttsAudio = audio;
 
-                let urlIndex = 0;
                 let fallbackTriggered = false;
 
-                const tryNextOrFallback = () => {
-                    urlIndex += 1;
-                    if (urlIndex < audioUrls.length) {
-                        audio.src = audioUrls[urlIndex];
-                        const p = audio.play();
-                        if (p && typeof p.catch === 'function') {
-                            p.catch(tryNextOrFallback);
-                        }
+                const tryPlayAt = (idx) => {
+                    if (idx >= audioUrls.length) {
+                        scheduleReferrerRestore();
+                        if (fallbackTriggered) return;
+                        fallbackTriggered = true;
+                        playWebSpeechThai(targetText);
                         return;
                     }
-                    if (fallbackTriggered) return;
-                    fallbackTriggered = true;
-                    playWebSpeechThai(targetText);
+
+                    let failed = false;
+                    const onFail = () => {
+                        if (failed) return;
+                        failed = true;
+                        tryPlayAt(idx + 1);
+                    };
+
+                    setPageReferrer('no-referrer');
+                    audio.onplaying = scheduleReferrerRestore;
+                    audio.onerror = onFail;
+                    audio.src = audioUrls[idx];
+                    audio.load();
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(onFail);
+                    }
                 };
 
-                audio.onerror = tryNextOrFallback;
-                audio.src = audioUrls[0];
-                const playPromise = audio.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(tryNextOrFallback);
-                }
+                tryPlayAt(0);
             } catch (e) {
+                scheduleReferrerRestore();
                 playWebSpeechThai(targetText);
             }
         };
@@ -1516,7 +1543,7 @@
                     </li>
                     <li class="flex items-start gap-4">
                         <i class="fa-solid fa-ban text-red-500 mt-1 text-xl sm:text-2xl"></i>
-                        <div><span class="text-lg sm:text-xl">🌿 2026 大麻嚴格限醫療</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2 font-normal">需在合法店經醫療人員開立 PT33 處方箋並於專屬 Lounge 使用。嚴禁在飯店房間或陽台抽，抓到直接罰 5000-10000 泰銖清潔費且報警！**絕對禁止帶上飛機回台！**</p></div>
+                        <div><span class="text-lg sm:text-xl">🌿 2026 大麻嚴格限醫療</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2 font-normal">需在合法店經醫療人員開立 PT33 處方箋並於專屬 Lounge 使用。嚴禁在飯店房間或陽台抽，抓到直接罰 5000-10000 泰銖清潔費且報警！<b>絕對禁止帶上飛機回台！</b></p></div>
                     </li>
                     <li class="flex items-start gap-4">
                         <i class="fa-solid fa-smoking text-red-500 mt-1 text-xl sm:text-2xl"></i>
@@ -1528,7 +1555,7 @@
                     </li>
                     <li class="flex items-start gap-4">
                         <i class="fa-solid fa-file-invoice-dollar text-matcha mt-1 text-xl sm:text-2xl"></i>
-                        <div><span class="text-lg sm:text-xl">🧾 VAT 退稅 (P.P.10)</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2 font-normal">單店單日消費滿 2,000 泰銖可請店家開退稅單 (需出示實體護照)。到機場**掛行李「前」**，務必先去 4 樓給海關蓋章檢查，過安檢後再去領錢！</p></div>
+                        <div><span class="text-lg sm:text-xl">🧾 VAT 退稅 (P.P.10)</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2 font-normal">單店單日消費滿 2,000 泰銖可請店家開退稅單 (需出示實體護照)。到機場<b>掛行李「前」</b>，務必先去 4 樓給海關蓋章檢查，過安檢後再去領錢！</p></div>
                     </li>
                 </ul>
             </div>
@@ -1599,7 +1626,7 @@
             <!-- ⑤ 2026 信用卡神卡推薦 -->
             <div class="ins-card p-6 bg-oatmeal/30">
                 <h2 class="text-xl sm:text-2xl font-bold text-coffee border-b-2 border-dashed border-borderCream pb-3 mb-5"><i class="fa-regular fa-credit-card text-peach"></i> 2026 海外刷卡神卡推薦</h2>
-                <p class="text-base sm:text-lg text-latte leading-relaxed mb-4">泰國百貨、餐廳皆可刷卡 (Apple Pay 也很通)。**海外手續費為 1.5%，請挑選回饋 > 2% 的卡**。</p>
+                <p class="text-base sm:text-lg text-latte leading-relaxed mb-4">泰國百貨、餐廳皆可刷卡 (Apple Pay 也很通)。<b>海外手續費為 1.5%，請挑選回饋 > 2% 的卡</b>。</p>
                 <ul class="space-y-3 text-base sm:text-lg text-coffee font-bold leading-relaxed">
                     <li class="bg-white p-4 rounded-xl border border-borderCream shadow-sm">🥇 <span class="text-matcha">星展 eco 永續卡</span>：海外實體消費常態 5% 現金積點回饋，去泰國無腦刷最推薦。</li>
                     <li class="bg-white p-4 rounded-xl border border-borderCream shadow-sm">🥈 <span class="text-matcha">國泰 CUBE 卡 (趣旅行)</span>：切換權益享 3.3% 小樹點回饋，點數折抵超級方便。</li>
@@ -1621,7 +1648,7 @@
                     </li>
                     <li class="flex items-start gap-4">
                         <i class="fa-solid fa-coins text-peach mt-1 text-xl sm:text-2xl"></i>
-                        <div><span class="font-bold text-lg sm:text-xl">小費文化 (給紙鈔，勿給硬幣)</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2">按摩結束給師傅 50~100 THB；飯店床頭小費每天 20~50 THB。**硬幣在泰國是給乞丐的，給小費絕對只能給 20 泰銖以上的紙鈔！**</p></div>
+                        <div><span class="font-bold text-lg sm:text-xl">小費文化 (給紙鈔，勿給硬幣)</span><p class="text-base sm:text-lg text-latte leading-relaxed mt-2">按摩結束給師傅 50~100 THB；飯店床頭小費每天 20~50 THB。<b>硬幣在泰國是給乞丐的，給小費絕對只能給 20 泰銖以上的紙鈔！</b></p></div>
                     </li>
                 </ul>
             </div>
