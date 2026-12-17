@@ -457,27 +457,139 @@
             resDiv.innerHTML = resultHTML === '' ? '<div class="text-center text-lg font-bold text-coffee py-8 bg-oatmeal/30 rounded-xl">帳目結清，無人欠款！🎉</div>' : resultHTML;
         }
 
+        // 泰文語音朗讀（直接放給司機或店家聽）
+        window.speakThai = (text) => {
+            if (!('speechSynthesis' in window)) return showToast('此瀏覽器不支援語音朗讀');
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'th-TH';
+                utter.rate = 0.9;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                showToast('語音播放失敗，建議直接給對方看文字喔！');
+            }
+        };
+
+        // 渲染翻譯結果（含大字泰文、拼音與語音按鈕）
+        function renderThaiTranslation(thaiText, romanText, originalInput, sourceLabel) {
+            const outputText = document.getElementById('trans-result-text');
+            const safeThai = thaiText.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const googleTransUrl = `https://translate.google.com/?sl=zh-TW&tl=th&text=${encodeURIComponent(originalInput)}&op=translate`;
+
+            outputText.innerHTML = `
+                <div class="space-y-3">
+                    <div class="text-2xl sm:text-3xl font-bold text-coffee leading-snug break-words">${thaiText}</div>
+                    ${romanText ? `<div class="text-base text-latte font-normal">🗣️ 拼音：${romanText}</div>` : ''}
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-dashed border-borderCream">
+                        <div class="flex gap-2">
+                            <button onclick="window.speakThai('${safeThai}')" class="bg-peach text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-sm active:scale-95 transition-transform">
+                                <i class="fa-solid fa-volume-high mr-1"></i> 唸出來
+                            </button>
+                            <a href="${googleTransUrl}" target="_blank" class="bg-oatmeal text-coffee border border-borderCream px-3 py-1.5 rounded-full text-sm font-bold shadow-sm">
+                                <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Google 翻譯
+                            </a>
+                        </div>
+                        <span class="text-xs text-latte">${sourceLabel}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 指數退避請求輔助函式（處理頻率限制）
+        async function fetchWithBackoff(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                const response = await fetch(url, options);
+                // 400/401/403 為金鑰或權限問題，直接回傳不重試以利快速切換備援
+                if (response.ok || response.status === 400 || response.status === 401 || response.status === 403) {
+                    return response;
+                }
+                if (attempt < maxRetries) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                } else {
+                    return response;
+                }
+            }
+        }
+
         window.translateToThai = async () => {
             const input = document.getElementById('trans-input').value.trim();
             const outputText = document.getElementById('trans-result-text');
             if(!input) return showToast("請輸入要翻譯的中文！");
             
             document.getElementById('trans-output').classList.remove('hidden');
-            outputText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 正在請 AI 翻譯中...';
+            outputText.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-matcha"></i> 正在翻譯中...';
+
+            // 1. 優先使用 Gemini AI 翻譯（口語最自然）
             try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: `請將以下中文翻譯成泰文日常用語，附上羅馬拼音。格式：「泰文：[泰文]\\n拼音：[拼音]」。中文：${input}` }] }] })
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: `請將以下中文翻譯成道地的泰文日常口語，並附上羅馬拼音。請嚴格只回傳 JSON 格式：{"thai": "泰文", "roman": "羅馬拼音"}。中文：${input}` }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                thai: { type: "STRING" },
+                                roman: { type: "STRING" }
+                            },
+                            required: ["thai", "roman"]
+                        }
+                    }
+                };
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
                 });
-                const result = await response.json();
-                if(result.candidates) {
-                    outputText.innerHTML = result.candidates[0].content.parts[0].text.replace(/\n/g, '<br>');
-                } else {
-                     outputText.innerHTML = "翻譯功能需要 API Key，請參考下方實體字卡。";
+                if (response && response.ok) {
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        const parsed = JSON.parse(text);
+                        if (parsed.thai) {
+                            renderThaiTranslation(parsed.thai, parsed.roman || '', input, '✨ Gemini AI 翻譯');
+                            return;
+                        }
+                    }
                 }
-            } catch(e) { 
-                outputText.innerHTML = '翻譯連線錯誤，建議直接使用下方的常用字卡給店家看喔！'; 
+            } catch (e) {
+                // Gemini 無法連線或無外部金鑰時，自動無縫切換至下方備援引擎
             }
+
+            // 2. 免金鑰自動備援翻譯（確保部署到 GitHub Pages 或手機桌面 APP 也能 100% 使用）
+            try {
+                const fallbackUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-TW&tl=th&dt=t&dt=rm&q=${encodeURIComponent(input)}`;
+                const res = await fetch(fallbackUrl);
+                if (res.ok) {
+                    const data = await res.json();
+                    const thaiText = Array.isArray(data?.[0]) ? data[0].map(seg => seg?.[0] || '').join('') : '';
+                    let romanText = '';
+                    if (Array.isArray(data?.[0])) {
+                        const romanSeg = data[0].find(seg => typeof seg?.[2] === 'string' && seg[2].trim() !== '');
+                        if (romanSeg) romanText = romanSeg[2];
+                    }
+                    if (thaiText) {
+                        renderThaiTranslation(thaiText, romanText, input, '⚡ 即時備援翻譯');
+                        return;
+                    }
+                }
+            } catch (e) {
+                // 備援失敗則提供一鍵跳轉 Google 翻譯
+            }
+
+            const googleUrl = `https://translate.google.com/?sl=zh-TW&tl=th&text=${encodeURIComponent(input)}&op=translate`;
+            outputText.innerHTML = `
+                <div class="space-y-3 text-base">
+                    <p>目前網路連線不穩，建議點擊下方按鈕直接開啟 Google 翻譯，或使用下方常用字卡喔！</p>
+                    <a href="${googleUrl}" target="_blank" class="inline-block bg-matcha text-white px-4 py-2 rounded-xl font-bold shadow-sm">
+                        <i class="fa-solid fa-language mr-1"></i> 直接開啟 Google 翻譯
+                    </a>
+                </div>
+            `;
         };
         
         window.addEventListener('DOMContentLoaded', () => { 
@@ -1285,7 +1397,7 @@
                 <h2 class="text-xl sm:text-2xl font-bold text-coffee border-b-2 border-dashed border-borderCream pb-3 mb-5"><i class="fa-solid fa-language text-peach"></i> AI 即時泰文翻譯機</h2>
                 <p class="text-base sm:text-lg text-latte leading-relaxed mb-4">【導遊功能】輸入想對司機或按摩師說的中文，直接翻給他們看！</p>
                 <div class="flex gap-2 sm:gap-3 items-stretch">
-                    <input type="text" id="trans-input" placeholder="例如：去 Terminal 21 要多少錢？" class="flex-1 min-w-0 p-3 sm:p-4 bg-oatmeal rounded-xl border-2 border-borderCream outline-none font-bold text-base sm:text-lg text-coffee shadow-inner">
+                    <input type="text" id="trans-input" placeholder="例如：去 Terminal 21 要多少錢？" onkeydown="if(event.key==='Enter') window.translateToThai()" class="flex-1 min-w-0 p-3 sm:p-4 bg-oatmeal rounded-xl border-2 border-borderCream outline-none font-bold text-base sm:text-lg text-coffee shadow-inner">
                     <button onclick="window.translateToThai()" class="bg-matcha text-white px-5 sm:px-6 rounded-xl text-base sm:text-lg font-bold shadow-sm active:scale-95 transition-transform shrink-0 whitespace-nowrap">翻譯</button>
                 </div>
                 <div id="trans-output" class="hidden mt-4 p-5 bg-white border-2 border-dashed border-matcha rounded-xl text-base sm:text-lg font-bold text-coffee shadow-sm">
