@@ -463,6 +463,34 @@
         if ('speechSynthesis' in window) {
             const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
             loadVoices();
+            if ('onvoiceschanged' in window.speechSynthesis) {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        }
+
+        // 備援：瀏覽器內建泰文語音
+        function playWebSpeechThai(targetText) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    showToast('此瀏覽器不支援語音朗讀');
+                    return;
+                }
+                const synth = window.speechSynthesis;
+                const voices = cachedVoices.length ? cachedVoices : (synth.getVoices() || []);
+                const thaiVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('th'));
+                const utter = new SpeechSynthesisUtterance(targetText);
+                utter.lang = 'th-TH';
+                if (thaiVoice) utter.voice = thaiVoice;
+                utter.rate = 0.9;
+                if (synth.speaking || synth.pending) synth.cancel();
+                setTimeout(() => {
+                    try { synth.speak(utter); } catch (err) {}
+                }, 60);
+            } catch (err) {
+                showToast('語音朗讀失敗，請直接給店家看文字喔！');
+            }
+        }
+
         // 泰文語音朗讀（優先播真實泰文音檔，加上 no-referrer 避開 GitHub 封鎖，可突破 iPhone 靜音開關限制）
         window._lastTranslatedThai = '';
         window._ttsAudio = null;
